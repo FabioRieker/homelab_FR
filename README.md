@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/img/banner.svg" alt="Homelab: a private cloud at home, built and run as code" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/FabioRieker/homelab/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/FabioRieker/homelab/actions/workflows/ci.yml/badge.svg?branch=develop"></a>
-  <a href="https://github.com/FabioRieker/homelab/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/FabioRieker/homelab/actions/workflows/codeql.yml/badge.svg?branch=develop"></a>
+  <a href="https://github.com/FabioRieker/homelab_FR/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/FabioRieker/homelab_FR/actions/workflows/ci.yml/badge.svg?branch=develop"></a>
+  <a href="https://github.com/FabioRieker/homelab_FR/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/FabioRieker/homelab_FR/actions/workflows/codeql.yml/badge.svg?branch=develop"></a>
   <img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional_Commits-1.0.0-4fd1b3">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-6db3ff">
 </p>
