@@ -2,12 +2,14 @@
 
 | Component | Details |
 |---|---|
-| Server | 16 threads, 32 GB of RAM, NVMe for VMs, ZFS mirror for data |
+| CPU and memory | AMD Ryzen 7 5800X, 32 GB |
+| GPU | NVIDIA RTX 3070, used by Jellyfin for transcoding |
+| Storage | 2 TB NVMe for machines, ZFS mirror for media and backups |
 | Hypervisor | Proxmox VE 9 |
 | Firewall | OPNsense, as a virtual machine |
 | Remote access | Tailscale VPN, no open ports on the router |
 
-## Cluster
+## Kubernetes nodes
 
 | Node | Role | CPU | Memory | Disk |
 |---|---|---|---|---|
@@ -17,7 +19,11 @@
 
 ## Decisions
 
-**Virtual machines instead of containers for the nodes.** Each node has its own kernel, so a container escape does not reach the host.
+**A virtual machine for Docker.** It has its own kernel, so a container escape does not reach the host.
+
+**Single sign-on, with exceptions.** Proxmox, the firewall and the password manager keep their own login, so they still work if single sign-on is down.
+
+**Media runs apart from the core services.** A problem in the media server cannot reach passwords or single sign-on.
 
 **One control plane node.** All nodes share one physical server, so three would use more memory without surviving a hardware failure.
 
