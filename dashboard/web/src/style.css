@@ -60,3 +60,4 @@ dl div { display: flex; justify-content: space-between; gap: 10px; font-size: .9
   .stop { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: center; } .text { margin: 0; } .figures { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.machines ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px 20px; margin-top: 8px; } .machines li { display: grid; gap: 4px; } .machines .light { margin-top: 0; font-size: 1rem; } .machines .light small { color: var(--soft); font-size: .8rem; } .machines span { color: var(--soft); font-size: .9rem; } .off { opacity: .5; }

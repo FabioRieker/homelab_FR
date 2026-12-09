@@ -75,6 +75,34 @@ function Play({ on }) {
       : <div className="steps"><a href={SETUP("totp")} target="_blank" rel="noreferrer">1. Enable 2FA</a><a href={SETUP("static")} target="_blank" rel="noreferrer">2. Recovery codes</a></div>}
     <IonAlert isOpen={ask} onDidDismiss={() => setAsk(false)} header="Power off the server?" message="To turn it on again you need to press its power button." buttons={[{ text: "Cancel", role: "cancel" }, { text: "Power off", role: "destructive", handler: off }]} /></section>;
 }
+function Disks({ h }) {
+  if (!h) return <section className="card"><h2>Disk health</h2><p className="note">Unavailable.</p></section>;
+  const bad = h.disks.filter((d) => !d.ok || (d.life !== null && d.life < 20));
+  return <section className="card"><h2>Disk health</h2>
+    <p className="light" data-light={bad.length ? "bad" : "ok"}>{bad.length ? `Check: ${bad.map((d) => d.name).join(", ")}` : "All healthy"}</p>
+    <dl className="temps">{h.disks.map((d) => <div key={d.name}><dt>{d.name}</dt><dd>{!d.ok ? "SMART failure" : d.life === null ? "SMART OK" : `${num(d.life)} % life left`}</dd>{d.life !== null && <Bar v={100 - d.life} high={80} />}</div>)}</dl></section>;
+}
+function Updates({ h }) {
+  if (!h) return <section className="card"><h2>Updates</h2><p className="note">Unavailable.</p></section>;
+  const u = h.updates;
+  return <section className="card"><h2>Updates</h2>
+    <p className="light" data-light={u.total ? "bad" : "ok"}>{u.total ? `${u.total} pending on Proxmox` : "Proxmox is up to date"}</p>
+    {u.total > 0 && <dl><div><dt>From Proxmox</dt><dd>{u.proxmox}</dd></div><div><dt>From Debian</dt><dd>{u.total - u.proxmox}</dd></div><div><dt>Restart</dt><dd>{u.reboot ? "Needed (new kernel)" : "Not needed"}</dd></div></dl>}</section>;
+}
+function Security({ s }) {
+  if (!s) return <section className="card"><h2>Security</h2><p className="note">Unavailable.</p></section>;
+  const a = s.adguard, cert = s.cert;
+  return <section className="card"><h2>Security</h2>
+    <p className="light" data-light={cert === null ? "" : cert < 15 ? "bad" : "ok"}>{cert === null ? "Certificate not checked" : cert < 0 ? "The certificate has expired" : `Certificate valid for ${num(cert)} more days`}</p>
+    <dl>{a && <><div><dt>DNS queries</dt><dd>{num(a.queries)}</dd></div><div><dt>Blocked by AdGuard</dt><dd>{num(a.blocked)} ({num(a.queries ? a.blocked / a.queries * 100 : 0, 1)} %)</dd></div></>}
+      {s.crowdsec !== null && <div><dt>Suspicious IPs (CrowdSec)</dt><dd>{num(s.crowdsec)}</dd></div>}</dl></section>;
+}
+function Machines({ h }) {
+  if (!h) return null;
+  return <section className="card wide machines"><h2>Machines</h2><ul>{h.vms.map((v) => <li key={v.id} className={v.on ? "" : "off"}>
+    <p className="light" data-light={v.on ? "ok" : ""}><b>{v.name}</b><small>{v.id}</small></p>
+    <span>{v.on ? `${size(v.mem)} of ${size(v.max)}` : "Off"}</span>{v.on && <Bar v={v.mem / v.max * 100} high={90} />}</li>)}</ul></section>;
+}
 function Dashboard() {
   const { state } = useContext(Ctx), t = state?.totals, pc = (v) => `${num(v * 100, 1)}%`, sum = (i) => t.disks.reduce((a, d) => a + d[i], 0);
   return <Page title="Homelab"><Search />
@@ -83,7 +111,8 @@ function Dashboard() {
         <Meter name="Memory" v={t.mem.used / t.mem.total} text={`${size(t.mem.used)} of ${size(t.mem.total)}`} rows={t.mem.top.map(([k, v]) => [k, size(v)])} />
         <Meter name="Disk" v={sum(1) / sum(2)} text={`${size(sum(1))} of ${size(sum(2))}`} rows={t.disks.map(([k, a, b]) => [k, `${size(a)} of ${size(b)}`])} /></>
         : <section className="card wide empty"><p className="note">{state === undefined ? "Reading usage…" : "Proxmox usage is unavailable."}</p></section>}
-      {state !== undefined && <><Temps m={state?.machines} /><Backup b={state?.backup} /><Play on={!!state?.power} /></>}
+      {state !== undefined && <><Temps m={state?.machines} /><Backup b={state?.backup} /><Play on={!!state?.power} />
+        <Disks h={state?.host} /><Updates h={state?.host} /><Security s={state?.security} /><Machines h={state?.host} /></>}
       <Jelly />
     </div></Page>;
 }

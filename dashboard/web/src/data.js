@@ -38,6 +38,6 @@ export function usePoll(path, secs) {
   return [data, load];
 }
 export const num = (v, d = 0) => v.toLocaleString("en", { maximumFractionDigits: d });
-export const size = (b) => b >= 2 ** 40 ? `${num(b / 2 ** 40, 1)} TB` : `${num(b / 2 ** 30, b < 10 * 2 ** 30 ? 1 : 0)} GB`;
+export const size = (b) => b < 2 ** 30 ? `${num(b / 2 ** 20)} MB` : b >= 2 ** 40 ? `${num(b / 2 ** 40, 1)} TB` : `${num(b / 2 ** 30, b < 10 * 2 ** 30 ? 1 : 0)} GB`;
 const W = [[0, "Clear", "☀️"], [2, "Partly cloudy", "⛅"], [3, "Cloudy", "☁️"], [48, "Fog", "🌫️"], [57, "Drizzle", "🌦️"], [67, "Rain", "🌧️"], [77, "Snow", "🌨️"], [82, "Showers", "🌧️"], [86, "Snow", "🌨️"], [99, "Thunderstorm", "⛈️"]];
 export const sky = (c) => W.find((x) => c <= x[0]) || W[3];

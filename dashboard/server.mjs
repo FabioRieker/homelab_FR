@@ -1,5 +1,5 @@
-// Dashboard API: combines Uptime Kuma, Proxmox, Beszel, Jellyfin and the weather. No dependencies.
-import http from "node:http"; import https from "node:https"; import fs from "node:fs"; import path from "node:path";
+// Dashboard API: combines Uptime Kuma, Proxmox, Beszel, Jellyfin, AdGuard, CrowdSec and the weather. No dependencies.
+import http from "node:http"; import https from "node:https"; import tls from "node:tls"; import fs from "node:fs"; import path from "node:path";
 const E = process.env, DIST = path.resolve("dist"), PREFS = "/data/prefs.json";
 const CA = E.PVE_CA ? fs.readFileSync(E.PVE_CA) : undefined;
 const J = { "Content-Type": "application/json" };
@@ -60,6 +60,28 @@ async function machines() {
     zfs: st.stats.z?.tank?.h || null,
   };
 }
+// Disks, updates and machines, with the read-only Proxmox token
+const DISK_NAMES = {}; // optional friendly names, keyed by disk model
+async function host() {
+  const [dl, up, res] = await Promise.all([pve(`/nodes/${E.PVE_NODE}/disks/list`), pve(`/nodes/${E.PVE_NODE}/apt/update`), pve("/cluster/resources?type=vm")]);
+  return {
+    disks: dl.map((x) => ({ name: DISK_NAMES[x.model] || x.model, ok: ["PASSED", "OK"].includes(x.health), life: typeof x.wearout === "number" ? x.wearout : null })),
+    updates: { total: up.length, proxmox: up.filter((x) => x.Origin === "Proxmox").length, reboot: up.some((x) => /^(proxmox|pve)-kernel-/.test(x.Package)) },
+    vms: res.filter((x) => !x.template).sort((a, b) => a.vmid - b.vmid).map((x) => ({ id: x.vmid, name: NAMES[x.name] || x.name, on: x.status === "running", mem: x.mem, max: x.maxmem })),
+  };
+}
+// Security: AdGuard stats, CrowdSec (a bouncer key can only read decisions) and certificate expiry
+const adguard = () => json("http://adguard:3000/control/stats", { headers: { Authorization: "Basic " + Buffer.from(`${E.ADG_USER}:${E.ADG_PASS}`).toString("base64") } })
+  .then((s) => ({ queries: s.num_dns_queries, blocked: s.num_blocked_filtering }));
+const crowdsec = () => json("http://crowdsec:8080/v1/decisions", { headers: { "X-Api-Key": E.CROWDSEC_KEY } }).then((d) => (d || []).length);
+const certDays = () => new Promise((ok, no) => {
+  const s = tls.connect({ host: "traefik", port: 443, servername: E.CERT_HOST, timeout: 8000 }, () => { const c = s.getPeerCertificate(); s.end(); ok(Math.floor((Date.parse(c.valid_to) - Date.now()) / 864e5)); });
+  s.on("timeout", () => s.destroy(new Error("tls timeout"))); s.on("error", no);
+});
+async function security() {
+  const [a, c, d] = await Promise.allSettled([adguard(), crowdsec(), certDays()]), v = (x, k) => x.status === "fulfilled" ? x.value : (console.error(k, x.reason?.message), null);
+  return { adguard: v(a, "adguard"), crowdsec: v(c, "crowdsec"), cert: v(d, "cert") };
+}
 const JF = E.JELLYFIN_URL, jh = { headers: { Authorization: `MediaBrowser Token="${E.JELLYFIN_KEY}"` } };
 async function jellyfin() {
   if (!E.JELLYFIN_KEY) return { configured: false };
@@ -109,8 +131,8 @@ http.createServer(async (q, r) => {
       return send({ error: "not found" }, 404);
     }
     if (p === "/api/state") {
-      const [c, t, b, m] = await Promise.all([part("checks", 15, checks), part("totals", 15, totals), part("backup", 60, backup), part("machines", 30, machines)]);
-      return send({ checks: c, totals: t, backup: b, machines: m, power });
+      const [c, t, b, m, h, s] = await Promise.all([part("checks", 15, checks), part("totals", 15, totals), part("backup", 60, backup), part("machines", 30, machines), part("host", 120, host), part("security", 300, security)]);
+      return send({ checks: c, totals: t, backup: b, machines: m, host: h, security: s, power });
     }
     if (p === "/api/prefs") return send(prefs());
     if (p === "/api/jellyfin") return send(await part("jellyfin", 20, jellyfin));

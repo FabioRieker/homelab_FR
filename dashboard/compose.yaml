@@ -9,7 +9,7 @@ services:
     env_file: [.env]
     environment: {TRUSTED: 172.30.24.2, PVE_CA: /certs/pve-ca.crt}
     volumes: ["./data:/data", "./certs:/certs:ro"]
-    networks: [dashboard, monitor]
+    networks: [dashboard, monitor, adguard, crowdsec] # adguard and crowdsec: read stats only
     labels:
       traefik.enable: "true"
       traefik.docker.network: dashboard
@@ -23,3 +23,5 @@ networks:
     name: dashboard
     ipam: {config: [{subnet: 172.30.24.0/24, ip_range: 172.30.24.128/25}]}
   monitor: {external: true}
+  adguard: {external: true}
+  crowdsec: {external: true}
