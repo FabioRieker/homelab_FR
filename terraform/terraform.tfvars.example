@@ -11,7 +11,7 @@ network = {
 }
 
 nodes = {
-  k3s-server  = { vm_id = 401, role = "server", ip = "172.20.24.51", cores = 2, memory = 4096, disk = 40 }
-  k3s-agent-1 = { vm_id = 402, role = "agent", ip = "172.20.24.61", cores = 2, memory = 3072, disk = 40 }
-  k3s-agent-2 = { vm_id = 403, role = "agent", ip = "172.20.24.62", cores = 2, memory = 3072, disk = 40 }
+  k3s-server  = { vm_id = 401, role = "server", ip = "172.20.24.51", cores = 2, memory = 3072, memory_min = 2048, disk = 40 }
+  k3s-agent-1 = { vm_id = 402, role = "agent", ip = "172.20.24.61", cores = 2, memory = 2560, memory_min = 1536, disk = 40 }
+  k3s-agent-2 = { vm_id = 403, role = "agent", ip = "172.20.24.62", cores = 2, memory = 2560, memory_min = 1536, disk = 40 }
 }

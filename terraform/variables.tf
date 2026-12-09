@@ -28,12 +28,13 @@ variable "network" {
 variable "nodes" {
   description = "Cluster nodes: one entry is one VM"
   type = map(object({
-    vm_id  = number
-    role   = string
-    ip     = string
-    cores  = number
-    memory = number # MB
-    disk   = number # GB
+    vm_id      = number
+    role       = string
+    ip         = string
+    cores      = number
+    memory     = number # MB, maximum
+    memory_min = number # MB, guaranteed; the balloon gives the rest back to the host
+    disk       = number # GB
   }))
 
   validation {
