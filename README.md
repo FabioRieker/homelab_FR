@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/img/banner.svg" alt="Homelab: a private cloud at home, built and run as code" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/FabioRieker/homelab/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/FabioRieker/homelab/actions/workflows/ci.yml/badge.svg?branch=develop"></a>
-  <a href="https://github.com/FabioRieker/homelab/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/FabioRieker/homelab/actions/workflows/codeql.yml/badge.svg?branch=develop"></a>
+  <a href="https://github.com/FabioRieker/homelab_FR/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/FabioRieker/homelab_FR/actions/workflows/ci.yml/badge.svg?branch=develop"></a>
+  <a href="https://github.com/FabioRieker/homelab_FR/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/FabioRieker/homelab_FR/actions/workflows/codeql.yml/badge.svg?branch=develop"></a>
   <img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional_Commits-1.0.0-4fd1b3">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-6db3ff">
 </p>
@@ -19,11 +19,26 @@
   <img alt="React" src="https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB">
 </p>
 
-One server at home runs my own firewall, VPN, single sign-on, password manager, DNS, media library and monitoring. Private services are only reachable through the VPN, and the configuration lives in code.
+This is where I practise platform engineering on real infrastructure: Kubernetes, Terraform, Ansible, CI/CD and network security.
+
+One server at home runs my own firewall, VPN, single sign-on, password manager, DNS, media library and monitoring. Next comes a K3s cluster, and the dashboard below will be the first application deployed on it.
 
 <a href="dashboard/README.md"><img src="docs/img/dashboard-services.png" alt="Dashboard with every service drawn as a metro map" width="100%"></a>
 
 <p align="center"><em>The <a href="dashboard/README.md">dashboard</a>, a custom Ionic React app, showing the live state of the server.</em></p>
+
+## Skills
+
+| Area | Tools | Where | Status |
+|---|---|---|---|
+| Infrastructure as code | Terraform, Proxmox API | [`terraform/`](terraform/README.md) | Code ready |
+| CI/CD | GitHub Actions, Trivy, CodeQL | [`.github/`](.github/workflows/ci.yml) | Running |
+| Containers | Docker, Traefik | [`services/`](services/README.md) | Running |
+| Networking and security | OPNsense, VLANs, Authentik, CrowdSec | [Network](docs/network.md) | Running |
+| Observability | Beszel, Uptime Kuma, ntfy | [Operations](docs/operations.md) | Running |
+| Configuration management | Ansible, Semaphore | [Operations](docs/operations.md) | Running for Docker, K3s next |
+| Kubernetes | K3s, Helm | | Next |
+| GitOps | Argo CD | | Planned |
 
 ## Architecture
 
@@ -70,9 +85,12 @@ Releases publish the dashboard image with its SBOM and provenance. GitHub has no
 ## Roadmap
 
 - [x] Segmented network, VPN and firewall
-- [x] Single sign-on and core services
+- [x] Single sign-on, core services and custom dashboard
 - [x] Monitoring, alerts and daily backups
-- [x] Custom dashboard
-- [ ] K3s cluster with Terraform and Ansible ([lesson 1](docs/lessons/01-terraform.md))
-- [ ] GitOps with Argo CD
+- [ ] Three virtual machines with Terraform ([lesson 1](docs/lessons/01-terraform.md))
+- [ ] K3s cluster with Ansible
+- [ ] Dashboard on Kubernetes: Deployment, Service, Ingress, Secrets and probes
+- [ ] Helm chart and GitOps with Argo CD
+- [ ] Network policies and RBAC
 - [ ] Prometheus and Grafana
+- [ ] Failure drills: lose a node, roll back a release, restore from backup
