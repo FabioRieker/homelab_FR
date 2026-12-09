@@ -99,8 +99,8 @@ function Security({ s }) {
 }
 function Machines({ h }) {
   if (!h) return null;
-  return <section className="card wide machines"><h2>Machines</h2><ul>{h.vms.map((v) => <li key={v.id} className={v.on ? "" : "off"}>
-    <p className="light" data-light={v.on ? "ok" : ""}><b>{v.name}</b><small>{v.id}</small></p>
+  return <section className="card wide machines"><h2>Machines</h2><p className="note">{h.vms.filter((v) => v.kind === "VM").length} VMs and {h.vms.filter((v) => v.kind === "LXC").length} LXC containers, {h.vms.filter((v) => v.on).length} running</p><ul>{h.vms.map((v) => <li key={v.id} className={v.on ? "" : "off"}>
+    <p className="light" data-light={v.on ? "ok" : ""}><b>{v.name}</b><small>{v.kind} {v.id}</small></p>
     <span>{v.on ? `${size(v.mem)} of ${size(v.max)}` : "Off"}</span>{v.on && <Bar v={v.mem / v.max * 100} high={90} />}</li>)}</ul></section>;
 }
 function Dashboard() {

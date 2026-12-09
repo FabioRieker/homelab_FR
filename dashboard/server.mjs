@@ -67,7 +67,7 @@ async function host() {
   return {
     disks: dl.map((x) => ({ name: DISK_NAMES[x.model] || x.model, ok: ["PASSED", "OK"].includes(x.health), life: typeof x.wearout === "number" ? x.wearout : null })),
     updates: { total: up.length, proxmox: up.filter((x) => x.Origin === "Proxmox").length, reboot: up.some((x) => /^(proxmox|pve)-kernel-/.test(x.Package)) },
-    vms: res.filter((x) => !x.template).sort((a, b) => a.vmid - b.vmid).map((x) => ({ id: x.vmid, name: NAMES[x.name] || x.name, on: x.status === "running", mem: x.mem, max: x.maxmem })),
+    vms: res.filter((x) => !x.template).sort((a, b) => a.vmid - b.vmid).map((x) => ({ id: x.vmid, kind: x.type === "lxc" ? "LXC" : "VM", name: (NAMES[x.name] || x.name), on: x.status === "running", mem: x.mem, max: x.maxmem })),
   };
 }
 // Security: AdGuard stats, CrowdSec (a bouncer key can only read decisions) and certificate expiry
