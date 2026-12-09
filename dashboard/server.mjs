@@ -56,7 +56,7 @@ async function machines() {
   const t = st.stats.t || {}, max = (re) => { const v = Object.entries(t).filter(([k]) => re.test(k)).map((x) => x[1]); return v.length ? Math.max(...v) : null; };
   return {
     hosts: Object.fromEntries(sys.map((s) => [s.name, { id: s.id, up: s.status === "up", cpu: s.info.cpu, mem: s.info.mp, disk: s.info.dp }])),
-    temps: [["CPU", max(/^k10temp_tctl/), 85], ["GPU", max(/GeForce/), 83], ["NVMe drives", max(/^nvme/), 70], ["SATA drives", max(/^drivetemp/), 50]],
+    temps: [["CPU", max(/^k10temp_tctl/), 85], ["GPU", max(/GeForce/), 83], ["NVMe drives", max(/^nvme/), 70], ["SATA drives", max(/^drivetemp/), 50], ["Memory", max(/^jc42/), 85]],
     zfs: st.stats.z?.tank?.h || null,
   };
 }
