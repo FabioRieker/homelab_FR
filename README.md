@@ -25,12 +25,12 @@ The map explains the idea. The real addresses and network layout are private.
 ## Explore
 
 <p align="center">
-  <a href="dashboard/README.md"><img src="docs/img/cards/dashboard.png" alt="Dashboard: the whole server on one screen" width="49%"></a>
-  <a href="services/README.md"><img src="docs/img/cards/services.png" alt="Services: ten Docker stacks, one front door" width="49%"></a>
-  <a href="docs/network.md"><img src="docs/img/cards/network.png" alt="Network: virtual firewall, VPN, no open ports" width="49%"></a>
-  <a href="docs/operations.md"><img src="docs/img/cards/operations.png" alt="Operations: alerts, backups and maintenance" width="49%"></a>
-  <a href="SECURITY.md"><img src="docs/img/cards/security.png" alt="Security: what protects each layer" width="49%"></a>
-  <a href="terraform/README.md"><img src="docs/img/cards/kubernetes.png" alt="Kubernetes: three machines, ready to create" width="49%"></a>
+  <a href="dashboard/README.md"><img src="docs/img/buttons/dashboard.png" alt="Dashboard: the whole server on one screen" width="49%"></a>
+  <a href="services/README.md"><img src="docs/img/buttons/services.png" alt="Services: ten Docker stacks, one front door" width="49%"></a>
+  <a href="docs/network.md"><img src="docs/img/buttons/network.png" alt="Network: virtual firewall, VPN, no open ports" width="49%"></a>
+  <a href="docs/operations.md"><img src="docs/img/buttons/operations.png" alt="Operations: alerts, backups and maintenance" width="49%"></a>
+  <a href="SECURITY.md"><img src="docs/img/buttons/security.png" alt="Security: what protects each layer" width="49%"></a>
+  <a href="terraform/README.md"><img src="docs/img/buttons/kubernetes.png" alt="Kubernetes: three machines, ready to create" width="49%"></a>
 </p>
 
 ## Worth a look
