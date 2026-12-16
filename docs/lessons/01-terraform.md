@@ -31,3 +31,7 @@ Clicking through the Proxmox web leaves no record of what was done. With Terrafo
 - Why is `terraform.tfvars` not in Git?
 - Why `for_each` instead of three copies of the same block?
 - Why does the token only have access to one pool?
+
+---
+
+<p align="center"><a href="../../README.md">Back to the start</a> &nbsp;|&nbsp; Next: <a href="../../terraform/README.md">Kubernetes nodes</a></p>

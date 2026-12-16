@@ -24,16 +24,34 @@ The map explains the idea. The real addresses and network layout are private.
 
 ## Explore
 
-| | What you will find | Built with |
-|---|---|---|
-| **[Dashboard](dashboard/README.md)** | Live status, temperatures, backups and one-tap shutdown | React, Ionic, Node |
-| **[Services](services/README.md)** | Ten stacks behind one reverse proxy with automatic HTTPS | Docker, Traefik, Authentik |
-| **[Network](docs/network.md)** | Virtual firewall, separate networks and remote access | OPNsense, Tailscale, AdGuard |
-| **[Operations](docs/operations.md)** | Monitoring, alerts, daily backups and maintenance | Beszel, Uptime Kuma, Ansible |
-| **[Kubernetes](terraform/README.md)** | Three virtual machines for a K3s cluster, code ready | Terraform, Proxmox |
-| **[Security](SECURITY.md)** | What protects each layer | CrowdSec, gitleaks, Trivy, CodeQL |
+| | |
+|---|---|
+| **[Dashboard](dashboard/README.md)** | Live status, temperatures, backups and one-tap shutdown. Built with React, Ionic and Node. |
+| **[Services](services/README.md)** | Ten Docker stacks behind Traefik, with automatic HTTPS and single sign-on. |
+| **[Network](docs/network.md)** | OPNsense as a virtual firewall, separate networks and remote access with Tailscale. |
+| **[Operations](docs/operations.md)** | Monitoring, phone alerts, backups and maintenance with Ansible. |
+| **[Kubernetes](terraform/README.md)** | Three virtual machines for a K3s cluster, written in Terraform and ready to apply. |
+| **[Security](SECURITY.md)** | What protects each layer, from the VPN to the pipeline. |
 
-The reasons behind the main choices are in [design decisions](docs/architecture.md), and the way I work with Git is in [CONTRIBUTING](CONTRIBUTING.md).
+## Structure
+
+<pre>
+homelab
+├── <a href="dashboard/README.md">dashboard</a>          web app to see and control the server
+│   ├── <a href="dashboard/server.mjs">server.mjs</a>     API, one file with no dependencies
+│   └── <a href="dashboard/web">web</a>            React front end
+├── <a href="docs/README.md">docs</a>               how it is built, and why
+│   ├── <a href="docs/architecture.md">architecture</a>   hardware and design decisions
+│   ├── <a href="docs/network.md">network</a>        firewall, VPN and DNS
+│   └── <a href="docs/operations.md">operations</a>     monitoring, backups and maintenance
+├── <a href="proxmox/README.md">proxmox</a>            template and token that Terraform needs
+├── <a href="services/README.md">services</a>           one Docker Compose stack per folder
+├── <a href="terraform/README.md">terraform</a>          virtual machines for Kubernetes
+├── <a href="scripts">scripts</a>            checks shared by the hooks and the pipeline
+└── <a href=".github/workflows">.github</a>            pipeline, security scans and releases
+</pre>
+
+How I work with Git is in [CONTRIBUTING](CONTRIBUTING.md).
 
 ## Roadmap
 
@@ -41,7 +59,7 @@ The reasons behind the main choices are in [design decisions](docs/architecture.
 - [x] Single sign-on, core services and custom dashboard
 - [x] Monitoring, alerts and daily backups
 - [x] Automatic checks on every change
-- [ ] **Next:** three virtual machines with Terraform ([lesson 1](docs/lessons/01-terraform.md))
+- [ ] **Next:** three virtual machines with Terraform
 - [ ] K3s cluster configured with Ansible
 - [ ] Dashboard on Kubernetes, then Helm and GitOps with Argo CD
 - [ ] Network policies, RBAC, Prometheus and Grafana
