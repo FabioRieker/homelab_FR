@@ -2,13 +2,7 @@
 
 ## Monitoring
 
-```mermaid
-flowchart LR
-  kuma[Uptime Kuma<br>24 checks] --> ntfy
-  beszel[Beszel<br>CPU, memory, disk] --> ntfy
-  crowdsec[CrowdSec<br>suspicious logins] --> ntfy
-  ntfy[ntfy] --> phone([Phone])
-```
+<img src="../docs/img/diagrams/alerts.png" alt="Uptime Kuma, Beszel and CrowdSec send their alerts to ntfy, which sends them to the phone." width="100%">
 
 Checks and alert rules are scripted, so they can be created again from zero.
 

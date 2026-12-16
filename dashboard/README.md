@@ -13,16 +13,7 @@ Services are drawn as a metro map. Each group is a line and each service a stop,
 
 ## How it works
 
-```mermaid
-flowchart LR
-  app[Ionic React app] --> api[Node API]
-  api --> proxmox[Proxmox<br>usage, backups, disk health, updates, machines]
-  api --> beszel[Beszel<br>temperatures]
-  api --> adguard[AdGuard and CrowdSec<br>security stats]
-  api --> kuma[Uptime Kuma<br>availability]
-  api --> jellyfin[Jellyfin<br>library]
-  api --> weather[Open-Meteo<br>weather]
-```
+<img src="../docs/img/diagrams/dashboard-data.png" alt="The Node API reads Proxmox, Beszel, AdGuard, CrowdSec, Uptime Kuma, Jellyfin and Open-Meteo, and the app shows the result." width="100%">
 
 - **Front end:** React 19, Ionic 9 and Vite.
 - **API:** one Node file with no dependencies.
