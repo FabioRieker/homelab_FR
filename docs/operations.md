@@ -1,4 +1,4 @@
-# Operations
+<p align="center"><img src="../docs/img/sections/operations.png" alt="Operations: know first, recover fast" width="100%"></p>
 
 ## Monitoring
 
@@ -14,7 +14,7 @@ Checks and alert rules are scripted, so they can be created again from zero.
 
 ## Backups
 
-- Daily snapshots of the running machines with daily and weekly retention.
+- Every night, a snapshot of each running machine. Some are kept for days and some for weeks.
 - Stored on a ZFS mirror, separate from the disk that runs the machines.
 - The dashboard turns red if the last one failed or is too old.
 - The automation API token can create copies, but cannot delete the daily ones.
@@ -32,3 +32,7 @@ Semaphore runs three Ansible playbooks from a web page:
 ## Power
 
 The same computer also runs Windows for gaming. The dashboard shuts everything down in order, and every service starts by itself when the server boots again.
+
+---
+
+<p align="center"><a href="../README.md">Back to the start</a> &nbsp;|&nbsp; Next: <a href="../terraform/README.md">Kubernetes nodes</a></p>

@@ -1,4 +1,4 @@
-# Network
+<p align="center"><img src="../docs/img/sections/network.png" alt="Network: closed by default, reached through a VPN" width="100%"></p>
 
 The firewall is a virtual machine and all internal traffic between networks goes through it.
 
@@ -33,3 +33,7 @@ The Internet provider uses CGNAT, so the home has no public address of its own. 
 ## DNS
 
 AdGuard answers the internal networks over encrypted upstreams, with the firewall's resolver as backup. Internal names resolve only inside the network and through the VPN.
+
+---
+
+<p align="center"><a href="../README.md">Back to the start</a> &nbsp;|&nbsp; Next: <a href="operations.md">Operations</a></p>

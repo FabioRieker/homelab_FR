@@ -1,6 +1,6 @@
-# Dashboard
+<p align="center"><img src="../docs/img/sections/dashboard.png" alt="Dashboard: the whole server on one screen" width="100%"></p>
 
-The start page of the homelab: an installable web app with the state of the whole server.
+An installable web app for phone and computer. It answers one question at a glance: is everything all right?
 
 <img src="../docs/img/dashboard-overview.png" alt="Overview page with CPU, memory, disk, temperatures and backups" width="100%">
 
@@ -46,3 +46,7 @@ docker compose up -d --build
 ```
 
 Edit the list of services in [`web/src/data.js`](web/src/data.js).
+
+---
+
+<p align="center"><a href="../README.md">Back to the start</a> &nbsp;|&nbsp; Next: <a href="../services/README.md">Services</a></p>

@@ -1,4 +1,4 @@
-# Proxmox
+<p align="center"><img src="../docs/img/sections/proxmox.png" alt="Proxmox: what the host needs before Terraform" width="100%"></p>
 
 Two scripts prepare the host for Terraform. Run them once, as root, on the Proxmox host. Both take the network bridge and the VLAN:
 
@@ -9,8 +9,8 @@ Two scripts prepare the host for Terraform. Run them once, as root, on the Proxm
 
 | Script | What it does |
 |---|---|
-| `create-template.sh` | Downloads the official Debian 13 cloud image, verifies its checksum and turns it into a template |
-| `terraform-token.sh` | Creates the API token Terraform uses |
+| [`create-template.sh`](create-template.sh) | Downloads the official Debian 13 cloud image, verifies its checksum and turns it into a template |
+| [`terraform-token.sh`](terraform-token.sh) | Creates the API token Terraform uses |
 
 ## What the token can do
 
@@ -22,3 +22,7 @@ Two scripts prepare the host for Terraform. Run them once, as root, on the Proxm
 | One VLAN | Attach VMs |
 
 Tested: reading another VM, editing the template and moving a node to a different VLAN all return `403`.
+
+---
+
+<p align="center"><a href="../README.md">Back to the start</a> &nbsp;|&nbsp; Next: <a href="../terraform/README.md">Kubernetes nodes</a></p>

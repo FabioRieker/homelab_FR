@@ -1,4 +1,4 @@
-# Security
+<p align="center"><img src="docs/img/sections/security.png" alt="Security: several layers, so one mistake is not enough" width="100%"></p>
 
 | Layer | Measure |
 |---|---|
@@ -15,3 +15,7 @@
 Addresses, domains, VLAN and VM numbers in this repository are invented, and the diagrams are simplified.
 
 To report a problem, use **Security → Report a vulnerability** on GitHub.
+
+---
+
+<p align="center"><a href="README.md">Back to the start</a> &nbsp;|&nbsp; Next: <a href="CONTRIBUTING.md">Git workflow</a></p>
