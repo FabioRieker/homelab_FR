@@ -4,7 +4,7 @@ Each folder is one Docker Compose stack. They all run in the same virtual machin
 
 ## The stacks
 
-| | Stack | What it does |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Stack | What it does |
 |:---:|---|---|
 | <img src="../docs/img/icons/traefik.png" width="40" alt=""> | **[Traefik](traefik/compose.yaml)** | Reverse proxy and certificates |
 | <img src="../docs/img/icons/authentik.png" width="40" alt=""> | **[Authentik](authentik/compose.yaml)** | Single sign-on, defined [as code](authentik/blueprints/homelab.yaml) |
@@ -22,7 +22,7 @@ Each folder is one Docker Compose stack. They all run in the same virtual machin
 Every request passes through the same two doors, and both leave a record.
 
 ```mermaid
-flowchart LR
+flowchart TB
   user([VPN or management network]) --> traefik[Traefik<br>HTTPS, headers, rate limit]
   traefik -->|1. who are you?| authentik[Authentik<br>password and 2FA]
   traefik -->|2. allowed| apps[Dashboards and tools]
