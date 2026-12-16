@@ -1,16 +1,6 @@
 <p align="center"><img src="docs/img/sections/contributing.png" alt="Git workflow: from an idea to the main branch" width="100%"></p>
 
-```mermaid
-gitGraph
-  commit id: "chore: start"
-  branch develop
-  branch feat/terraform-nodes
-  commit id: "feat: add nodes"
-  checkout develop
-  merge feat/terraform-nodes
-  checkout main
-  merge develop tag: "v0.1.0"
-```
+<img src="docs/img/diagrams/git-flow.png" alt="A task branch starts from develop and returns with a pull request and green checks. Develop is then merged into main for a release." width="100%">
 
 - `main` is the stable version. Only `develop` or `hotfix/*` can be merged into it.
 - `develop` collects finished work.
