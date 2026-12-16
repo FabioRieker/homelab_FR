@@ -13,9 +13,9 @@
 
 | Node | Role | CPU | Memory | Disk |
 |---|---|---|---|---|
-| `k3s-server` | Control plane | 2 | 4 GB | 40 GB |
-| `k3s-agent-1` | Worker | 2 | 3 GB | 40 GB |
-| `k3s-agent-2` | Worker | 2 | 3 GB | 40 GB |
+| `k3s-server` | Control plane | 2 | 2–3 GB | 40 GB |
+| `k3s-agent-1` | Worker | 2 | 1.5–2.5 GB | 40 GB |
+| `k3s-agent-2` | Worker | 2 | 1.5–2.5 GB | 40 GB |
 
 ## Decisions
 

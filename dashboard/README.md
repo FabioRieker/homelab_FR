@@ -16,8 +16,9 @@ Services are drawn as a metro map. Each group is a line and each service a stop,
 ```mermaid
 flowchart LR
   app[Ionic React app] --> api[Node API]
-  api --> proxmox[Proxmox<br>usage and backups]
+  api --> proxmox[Proxmox<br>usage, backups, disk health, updates, machines]
   api --> beszel[Beszel<br>temperatures]
+  api --> adguard[AdGuard and CrowdSec<br>security stats]
   api --> kuma[Uptime Kuma<br>availability]
   api --> jellyfin[Jellyfin<br>library]
   api --> weather[Open-Meteo<br>weather]
@@ -35,7 +36,7 @@ flowchart LR
 
 ## Run it
 
-Create the `monitor` network with the [Beszel stack](../services/beszel/compose.yaml), then:
+Start the [Beszel](../services/beszel/compose.yaml), [AdGuard](../services/adguard/compose.yaml) and [CrowdSec](../services/crowdsec/compose.yaml) stacks first: the dashboard joins their networks to read stats. Then:
 
 ```bash
 cp .env.example .env                   # addresses and tokens

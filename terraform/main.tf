@@ -23,7 +23,8 @@ resource "proxmox_virtual_environment_vm" "node" {
   }
 
   memory {
-    dedicated = each.value.memory
+    dedicated = each.value.memory     # maximum
+    floating  = each.value.memory_min # ballooning: unused memory goes back to the host
   }
 
   disk {
