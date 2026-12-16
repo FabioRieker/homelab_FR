@@ -24,14 +24,26 @@ The map explains the idea. The real addresses and network layout are private.
 
 ## Explore
 
-| | |
+<p align="center">
+  <a href="dashboard/README.md"><img src="docs/img/cards/dashboard.png" alt="Dashboard: the whole server on one screen" width="49%"></a>
+  <a href="services/README.md"><img src="docs/img/cards/services.png" alt="Services: ten Docker stacks, one front door" width="49%"></a>
+  <a href="docs/network.md"><img src="docs/img/cards/network.png" alt="Network: virtual firewall, VPN, no open ports" width="49%"></a>
+  <a href="docs/operations.md"><img src="docs/img/cards/operations.png" alt="Operations: alerts, backups and maintenance" width="49%"></a>
+  <a href="SECURITY.md"><img src="docs/img/cards/security.png" alt="Security: what protects each layer" width="49%"></a>
+  <a href="terraform/README.md"><img src="docs/img/cards/kubernetes.png" alt="Kubernetes: three machines, ready to create" width="49%"></a>
+</p>
+
+## Worth a look
+
+Short on time? These five files show how I work.
+
+| File | Why |
 |---|---|
-| **[Dashboard](dashboard/README.md)** | Live status, temperatures, backups and one-tap shutdown. Built with React, Ionic and Node. |
-| **[Services](services/README.md)** | Ten Docker stacks behind Traefik, with automatic HTTPS and single sign-on. |
-| **[Network](docs/network.md)** | OPNsense as a virtual firewall, separate networks and remote access with Tailscale. |
-| **[Operations](docs/operations.md)** | Monitoring, phone alerts, backups and maintenance with Ansible. |
-| **[Kubernetes](terraform/README.md)** | Three virtual machines for a K3s cluster, written in Terraform and ready to apply. |
-| **[Security](SECURITY.md)** | What protects each layer, from the VPN to the pipeline. |
+| [`terraform-token.sh`](proxmox/terraform-token.sh) | A token that can only touch its own machines, on one network |
+| [`homelab.yaml`](services/authentik/blueprints/homelab.yaml) | Single sign-on written as code instead of clicked by hand |
+| [`traefik/compose.yaml`](services/traefik/compose.yaml) | One network per stack and read-only access to Docker |
+| [`server.mjs`](dashboard/server.mjs) | An API over seven systems with no dependencies |
+| [`ci.yml`](.github/workflows/ci.yml) | Every change is linted, scanned for secrets and tested |
 
 ## Structure
 

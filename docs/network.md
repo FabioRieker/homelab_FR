@@ -13,20 +13,7 @@ This page explains the approach. The real layout, addresses and rules are privat
 
 ## Remote access
 
-```mermaid
-sequenceDiagram
-  participant P as Phone
-  participant B as VPN entry point
-  participant F as Firewall
-  participant T as Traefik
-  participant A as Authentik
-  P->>B: Tailscale tunnel
-  B->>F: HTTPS request
-  F->>T: Allowed for this port only
-  T->>A: Is this user signed in?
-  A-->>T: Yes, password and 2FA
-  T-->>P: Dashboard
-```
+<img src="../docs/img/diagrams/remote-access.png" alt="The route from the phone to a service: Tailscale tunnel, VPN entry point, firewall, Traefik, Authentik and the service." width="100%">
 
 The Internet provider uses CGNAT, so the home has no public address of its own. Tailscale solves it without opening ports on the router. Certificates use the DNS challenge for the same reason.
 

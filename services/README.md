@@ -21,15 +21,7 @@ Each folder is one Docker Compose stack. They all run in the same virtual machin
 
 Every request passes through the same two doors, and both leave a record.
 
-```mermaid
-flowchart TB
-  user([VPN or management network]) --> traefik[Traefik<br>HTTPS, headers, rate limit]
-  traefik -->|1. who are you?| authentik[Authentik<br>password and 2FA]
-  traefik -->|2. allowed| apps[Dashboards and tools]
-  traefik -.->|access log| crowdsec[CrowdSec]
-  authentik -.->|login log| crowdsec
-  crowdsec -->|alert| ntfy[ntfy] --> phone([Phone])
-```
+<img src="../docs/img/diagrams/way-in.png" alt="A request goes through the VPN, Traefik with HTTPS and Authentik with password and 2FA before reaching the app. CrowdSec reads the Traefik and Authentik logs and ntfy alerts my phone." width="100%">
 
 ## Rules every stack follows
 
