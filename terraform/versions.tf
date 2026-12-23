@@ -5,7 +5,7 @@ terraform {
   required_providers {
     proxmox = {
       source  = "bpg/proxmox"
-      version = "~> 0.125.1" # accepts 0.125.x, never 0.126
+      version = "~> 0.127.0" # accepts 0.125.x, never 0.126
     }
   }
 }
